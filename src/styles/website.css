@@ -1,0 +1,14 @@
+.noise{
+    position: fixed; 
+    pointer-events:none ;
+    width: 100vw;
+    z-index: 10010;
+    opacity: .05;
+    filter: brightness(90%);
+    mix-blend-mode: lighten;
+    /* background-image: url(https://cdn.prod.website-files.com/679742110fb07950530154b3/67f3657b59baabea4578d295_noise%20GIF.gif); */
+    /* background-image: url(https://cdn.prod.website-files.com/679742110fb07950530154b3/67f35b42e28b14ba49504e47_Grain.gif); */
+    background-image: url(https://cdn.prod.website-files.com/679742110fb07950530154b3/67f35b42e28b14ba49504e49_6527a2a317c8c27fcd0fa2eb_650c1a82ac444c6bc9109983_ZTrl.gif);
+    background-size: 144px;
+    height: 100vh;
+}
