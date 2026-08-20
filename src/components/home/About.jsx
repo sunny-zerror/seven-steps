@@ -25,7 +25,7 @@ const About = () => {
                 <img src="/images/home/stick.svg" alt="" />
             </div>
 
-            <div className="w-full aspect-video relative">
+            <div className="w-full aspect-video overflow-hidden relative">
                 <Image src="/images/home/about_img.png" fill className='cover' alt="" />
             </div>
         </div>
