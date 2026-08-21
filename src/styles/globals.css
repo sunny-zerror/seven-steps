@@ -107,3 +107,23 @@ textarea:-webkit-autofill:active {
   -webkit-background-clip: text;
   color: transparent;
 }
+.text-black {
+  background: radial-gradient(158.11% 158.11% at 50% 50%, #000000 0%, #52504B 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.text-white {
+  background: radial-gradient(158.11% 158.11% at 50% 50%, #FFFBF4 0%, #52504B 100%) ;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes wave-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-24px); }
+}
+.animate-wave-scroll {
+  animation: wave-scroll 1.5s linear infinite;
+}

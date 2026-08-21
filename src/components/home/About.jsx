@@ -8,11 +8,11 @@ const About = () => {
             <div className="w-full flex justify-between">
                 <h6 className='text-orange'>02 / THE HOUSE  </h6>
                 <div className="">
-                    <h2 className='flex flex-col w-[20rem]'>
+                    <h3 data-para-effect className='flex flex-col w-[20rem]'>
                         <span className='text-light'>A house Build </span>
                         <span className='text-orange text-end'>for bespoke</span>
                         <span className='text-light text-center'>    Celebrations</span>
-                    </h2>
+                    </h3>
                 </div>
             </div>
 
