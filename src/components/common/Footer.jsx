@@ -32,7 +32,13 @@ const Footer = () => {
 
       {/* Top section: Logo */}
       <div className=" z-10 flex justify-center">
-        <img src="/footer_logo.svg" alt="Seven Steps Logo" className="h-24 md:h-32 object-contain" />
+        <Image 
+          src="/footer_logo.svg" 
+          alt="Seven Steps Logo" 
+          width={300} 
+          height={128} 
+          className="h-24 md:h-32 w-auto object-contain" 
+        />
       </div>
 
       {/* Middle section: Main quote */}

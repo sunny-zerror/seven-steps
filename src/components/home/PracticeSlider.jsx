@@ -250,7 +250,7 @@ const PracticeSlider = () => {
 
                         {/* slide2 */}
                         <div className="h-full aspect-video shrink-0 relative">
-                            <img className='absolute h-full left-0 z-10' src="/images/home/slider/curtain_left.png" alt="" />
+                            <Image width={300} height={1080} className='absolute h-full w-auto left-0 z-10' src="/images/home/slider/curtain_left.png" alt="" />
                             <div className="w-full h-full relative overflow-hidden">
                                 <Image fill className='cover cv_img_1 scale-150' src="/images/home/slider/img1.png" alt="" />
                             </div>
@@ -341,7 +341,7 @@ const PracticeSlider = () => {
                             <div className="w-full h-full relative overflow-hidden z-5">
                                 <Image fill className='cover   cv_img_5 scale-150 cover' src="/images/home/slider/img6.jpg" alt="" />
                             </div>
-                            <img className='absolute h-full right-0 top-0 z-10' src="/images/home/slider/curtain_right.png" alt="" />
+                            <Image width={300} height={1080} className='absolute h-full w-auto right-0 top-0 z-10' src="/images/home/slider/curtain_right.png" alt="" />
                         </div>
 
                     </div>

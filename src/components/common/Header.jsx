@@ -1,6 +1,7 @@
 "use client";
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import Image from 'next/image';
 import React from 'react'
 
 const Header = () => {
@@ -33,7 +34,13 @@ const Header = () => {
   return (
     <>
       <div className=" header opacity-0 absolute py-10 w-full center top-0 left-0 z-[100]">
-        <img src="logo.svg" className="w-36 logo-img" alt="Seven Steps Logo" />
+        <Image
+          src="/logo.svg"
+          alt="Seven Steps Logo"
+          width={300}
+          height={128}
+          className="w-36 logo-img h-auto object-contain"
+        />
       </div>
     </>
   );
