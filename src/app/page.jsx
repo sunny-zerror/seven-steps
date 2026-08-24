@@ -3,6 +3,7 @@ import Hero from "@/components/home/Hero";
 import PracticeSlider from "@/components/home/PracticeSlider";
 import Teams from "@/components/home/Teams";
 import WorkSlider from "@/components/home/WorkSlider";
+import Story from "@/components/home/Story";
 import Press from "@/components/home/Press";
 import Footer from "@/components/common/Footer";
 import SoundButton from "@/components/common/SoundButton";
@@ -17,6 +18,7 @@ const HomePage = () => {
     <PracticeSlider/>
     <Teams/>
     <WorkSlider/>
+    <Story/>
     <Press/>
     </>
   );

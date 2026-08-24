@@ -21,25 +21,25 @@ const SoundButton = () => {
       <audio ref={audioRef} src="/music/web.mp3" loop />
       <button
         onClick={toggleSound}
-        className="fixed top-5 right-5 z-[100] flex items-center gap-2 text-white hover:opacity-50 transition"
+        className=" sound_btn opacity-0 fixed top-5 right-5 z-[100] flex items-center gap-1 text-white hover:opacity-50 transition"
         aria-label="Toggle Sound"
       >
-        <div className="w-6 h-2  relative overflow-hidden flex items-center justify-center">
+        <div className="w-6 h-5  relative overflow-hidden flex items-center justify-center">
           {/* SVG Wave */}
           <svg
             width="48"
-            height="12"
+            height="10"
             viewBox="0 -6 48 12"
-            className="absolute left-0 top-1/2 -translate-y-1/2 overflow-visible"
+            className="absolute left-0 -translate-y-[0.1rem] overflow-visible"
           >
             <g
               className="transition-transform duration-500 ease-in-out"
             >
               <path
                 d="M 0 0 Q 6 -6 12 0 T 24 0 T 36 0 T 48 0"
-                fill="#ffffff"
-                stroke="currentColor"
-                strokeWidth="2"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="1"
                 vectorEffect="non-scaling-stroke"
                 className={isPlaying ? "animate-wave-scroll" : ""}
               />

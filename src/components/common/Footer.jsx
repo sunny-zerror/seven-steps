@@ -1,16 +1,32 @@
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import Image from 'next/image';
 import React from 'react';
+gsap.registerPlugin(ScrollTrigger)
 
 const Footer = () => {
+  useGSAP(()=>{
+    gsap.from(".footer_bg", {
+      y: -200,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".footer",
+        start: "top bottom",
+        end: "top top",
+        scrub: true,
+      }
+    })
+  })
   return (
-    <footer className="w-screen h-screen relative flex flex-col items-center justify-center space-y-16 overflow-hidden text-center">
+    <footer className=" footer w-screen h-screen relative flex flex-col items-center justify-center space-y-16 overflow-hidden text-center">
       {/* Background Image */}
-      <div className="absolute w-full h-full inset-0 -z-10">
+      <div className=" footer_bg absolute w-full h-full inset-0 -z-10">
         <Image 
-          src="/images/footer_bg.png" 
+          src="/images/footer.jpg" 
           alt="Footer Background" 
           fill 
-          className="object-cover object-bottom" 
+          className="object-cover object-bottom brightness-50" 
         />
       </div>
 
@@ -20,12 +36,12 @@ const Footer = () => {
       </div>
 
       {/* Middle section: Main quote */}
-      <div className="z-10 flex flex-col items-center max-w-4xl px-4 gap-y-12 text-light ">
-        <p className="flex text-[6rem]! flex-col items-center font-instrument ">
-          <span>Every Celebration Begins</span>
-          <span>With An Idea.</span>
+      <div className="z-10 flex flex-col items-center max-w-4xl px-4 gap-y-12 relative">
+        <p data-para-effect className="flex flex-col text-[6rem]! font-instrument text-center">
+          <span className="text-light">Every Celebration Begins</span>
+          <span className="text-light">With An Idea.</span>
         </p>
-        <div className="flex flex-col items-center gap-y-3">
+        <div className="flex flex-col items-center gap-y-3 text-light">
           <p className="">
             Tell Us Yours, And Let's See Where It Takes Us.
           </p>

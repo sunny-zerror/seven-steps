@@ -17,12 +17,21 @@ export default function LenisScroll({ children }) {
     // if (window.innerWidth < 1024) return
 
     const instance = new Lenis({
-      smooth: !0,
-      lerp: .1,
-      wheelMultiplier: .4,
+      // smooth: !0,
+      // lerp: .1,
+      // wheelMultiplier: .5,
+      // gestureOrientation: "vertical",
+      // normalizeWheel: !1,
+      // smoothTouch: !1
+
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smooth: true,
+      lerp: 0.1,
+      wheelMultiplier: 0.7,
       gestureOrientation: "vertical",
-      normalizeWheel: !1,
-      smoothTouch: !1
+      normalizeWheel: false,
+      smoothTouch: false
     });
 
     lenis.current = instance;

@@ -10,6 +10,7 @@ import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import { ViewTransitions } from "next-view-transitions";
 import GlobalParaReveal from "../animation/GlobalParaReveal";
+import GlobalBlurReveal from "../animation/GlobalBlurReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,6 +46,7 @@ export default function SiteLayout({ children }) {
     <ViewTransitions>
       <LenisScroll>
         <GlobalParaReveal />
+        <GlobalBlurReveal />
         <header>
           <Header />
         </header>

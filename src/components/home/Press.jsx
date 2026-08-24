@@ -26,7 +26,7 @@ const Press = () => {
   return (
     <div className="py-24">
       <div className="container">
-        
+
         {/* Section Title */}
         <div className="mb-12">
           <h3 data-para-effect className="text-light">
@@ -38,17 +38,18 @@ const Press = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pressItems.map((item, index) => (
             <div key={index} className="bg-[#181818] p-4 flex flex-col items-center">
-              
+
               {/* Image */}
               <div className="w-full aspect-square relative mb-8">
-                <Image 
-                  src={item.img} 
-                  alt={item.title} 
-                  fill 
-                  className="object-cover" 
+                <Image
+                  data-blur-effect
+                  src={item.img}
+                  alt={item.title}
+                  fill
+                  className="object-cover"
                 />
               </div>
-              
+
               {/* Text Content */}
               <div className="text-center flex flex-col gap-y-3 mb-4">
                 <p className=" font-light ">
