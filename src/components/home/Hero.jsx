@@ -64,7 +64,7 @@ const Hero = () => {
           <img src="/images/home/heading_bottom_img.svg" className='opacity-0 anim_div w-44 md:w-96' alt="" />
         </div>
 
-        <video className='cover absolute inset-0 hero_bg_img brightness-100 opacity-0' loop muted playsInline autoPlay src="/videos/hero.mp4"></video>
+        <video className='cover absolute inset-0 hero_bg_img brightness-100 opacity-0' loop muted playsInline autoPlay src="/videos/video.mp4"></video>
       </div>
     </>
   )

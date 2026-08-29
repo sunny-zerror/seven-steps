@@ -24,10 +24,10 @@ const Footer = () => {
       {/* Background Image */}
       <div className=" footer_bg absolute w-full h-full inset-0 -z-10">
         <Image 
-          src="/images/footer.jpg" 
+          src="/images/footer_bg.png" 
           alt="Footer Background" 
           fill 
-          className="object-cover object-bottom brightness-50" 
+          className="object-cover object-bottom " 
         />
       </div>
 
