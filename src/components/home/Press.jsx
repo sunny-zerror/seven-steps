@@ -24,20 +24,20 @@ const pressItems = [
 
 const Press = () => {
   return (
-    <div className="py-24">
-      <div className="container">
+    <div className=" py-12 md:py-24">
+      <div className="container ">
 
         {/* Section Title */}
-        <div className="mb-12">
+        <div className=" mb-6 md:mb-12 ">
           <h3 data-para-effect className="text-light">
             In The Press
           </h3>
         </div>
 
         {/* Grid Container */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-8 max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory  max-md:pb-10 hide-scrollbar scroller_none">
           {pressItems.map((item, index) => (
-            <div key={index} className="bg-[#181818] p-4 flex flex-col items-center">
+            <div key={index} className="bg-[#181818] p-4 flex flex-col items-center w-[75vw] md:w-auto shrink-0 snap-center">
 
               {/* Image */}
               <div className="w-full aspect-square relative mb-8">

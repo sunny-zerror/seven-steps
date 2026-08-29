@@ -59,8 +59,8 @@ export default function StorySlider({ slides = [] }) {
 
     const scene = new THREE.Scene();
 
-    const baseWidth = 1000,
-      baseHeight = 600;
+    const baseWidth = 1000;
+    const baseHeight = window.innerWidth < 768 ? 1500 : 600;
     const fixedAspect = baseWidth / baseHeight;
 
     const camera = new THREE.PerspectiveCamera(37, fixedAspect, 0.1, 1000);

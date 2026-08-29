@@ -54,17 +54,17 @@ const Hero = () => {
 
   return (
     <>
-      <div className=" hero_paren opacity-0 w-full h-screen! center overflow-hidden relative">
+      <div className=" hero_paren opacity-0 w-full h-screen! flex justify-center overflow-hidden relative">
 
         <div style={{ background: "linear-gradient(180deg, rgba(0, 0, 0, 0) 5.6%, #0c0c0c 100%)" }} className="overlay absolute z-10 inset-0 w-full h-full"></div>
 
-        <div className="relative z-10 text-center center gap-5 flex-col">
-          <h6 className='text-white opacity-0 anim_div'>01/ Arrival</h6>
-          <h1 className=' heading_split capitalize text-dark'>Celebrations, <br /> thoughtfully composed.</h1>
-          <img src="/images/home/heading_bottom_img.svg" className='opacity-0 anim_div' alt="" />
+        <div className="relative z-10 text-center flex justify-end items-center pb-5 gap-5 flex-col">
+          <h6 className='text-white opacity-0 anim_div'>01/ The Opening</h6>
+          <h1 className=' heading_split capitalize text-dark'>Remarkable Occasions. <br />Global Celebrations.</h1>
+          <img src="/images/home/heading_bottom_img.svg" className='opacity-0 anim_div w-44 md:w-96' alt="" />
         </div>
 
-        <Image fill src="/images/home/hero.jpg" className='cover absolute inset-0 hero_bg_img brightness-100 opacity-0' alt="" />
+        <video className='cover absolute inset-0 hero_bg_img brightness-100 opacity-0' loop muted playsInline autoPlay src="/videos/hero.mp4"></video>
       </div>
     </>
   )

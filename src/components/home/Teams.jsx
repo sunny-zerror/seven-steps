@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger)
 const Teams = () => {
 
     useGSAP(() => {
+        if(window.innerWidth < 1020) return
         gsap.fromTo(".team_bg", {
             y: -100
         }, {
@@ -26,13 +27,13 @@ const Teams = () => {
 
     return (
         <>
-            <div className="py-24 space-y-16">
-                <div className="container h-fit grid grid-cols-3">
+            <div className=" py-12 md:py-24 space-y-8 md:space-y-16">
+                <div className="container max-sm:text-center max-sm:space-y-5 h-fit md:grid grid-cols-3">
                     <div className="col-span-2">
                         <h5 className='text-orange'>04 / THE PEOPLE</h5>
                     </div>
                     <div className="col-span-1">
-                        <p>A collective of creative minds, experienced hands     and meticulous planners — bringing every celebration to life with care and precision.  </p>
+                        <p>Our team approaches every celebration with calm judgement, meticulous planning and complete discretion.</p>
                     </div>
                 </div>
 
@@ -41,17 +42,17 @@ const Teams = () => {
                         <Image data-blur-effect fill className='  cover' src="/images/home/teams/group.png" alt="" />
                     </div>
 
-                    <div className="absolute! bottom-20 left-0 h-fit! container">
+                    <div className="absolute! bottom-5 md:bottom-20 left-0 h-fit! container">
                         <h2 data-para-effect className='text-light'>The Minds Behind <br /> The Occasion </h2>
                     </div>
                 </div>
 
                 {/* Team Members Section */}
-                <div className="container h-fit ">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-24 relative">
+                <div className="container max-md:px-0 h-fit ">
+                    <div className="flex md:grid md:grid-cols-3 max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory  max-md:pb-10 hide-scrollbar gap-x-5 md:gap-x-10 gap-y-24 relative scroller_none">
 
                         {/* Person 1 */}
-                        <div className="flex flex-col w-full pt-32 h-fit">
+                        <div className="flex flex-col w-[75vw] md:w-full shrink-0 snap-center max-md:pt-10 md:pt-32 h-fit">
                             <div className="w-full aspect-8/9 overflow-hidden relative mb-4">
                                 <Image data-blur-effect fill className="cover" src="/images/home/teams/img1.png" alt="Ananya Mehra" />
                             </div>
@@ -65,8 +66,8 @@ const Teams = () => {
                         </div>
 
                         {/* Person 2 */}
-                        <div className="flex flex-col w-full space-y-24 h-fit relative">
-                            <div className=" flex h-60 justify-center">
+                        <div className="flex flex-col w-[75vw] md:w-full shrink-0 snap-center max-md:pt-10 md:space-y-24 h-fit relative">
+                            <div className=" max-md:hidden flex h-60 justify-center">
                                 <img src="/images/home/stick.svg" alt="" className="h-full object-contain" />
                             </div>
                             <div className="w-full aspect-8/9 overflow-hidden relative mb-4">
@@ -82,7 +83,7 @@ const Teams = () => {
                         </div>
 
                         {/* Person 3 */}
-                        <div className="flex flex-col w-full pt-32 h-fit">
+                        <div className="flex flex-col w-[75vw] md:w-full shrink-0 snap-center max-md:pt-10 md:pt-32 h-fit">
                             <div className="w-full aspect-8/9 overflow-hidden relative mb-4">
                                 <Image data-blur-effect fill className="cover" src="/images/home/teams/img3.png" alt="Ananya Mehra" />
                             </div>

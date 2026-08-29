@@ -93,6 +93,7 @@ const WorkSlider = () => {
   };
 
   useGSAP(() => {
+        if(window.innerWidth < 1020) return
     gsap.fromTo(".work-slider-bg", {
       y: -100
     }, {
@@ -144,7 +145,7 @@ const WorkSlider = () => {
         </div>
 
         {/* Center Content: Desc, Image, Location */}
-        <div className="w-full flex items-center justify-between gap-x-10 relative">
+        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-x-10 relative">
 
           {/* Description (Left) */}
           <div className="hidden md:block w-1/4">
@@ -181,9 +182,12 @@ const WorkSlider = () => {
               ))}
             </div>
           </div>
+           <div className="md:hidden my-5 w-full text-center">
+            <p className="text-white">{slides[currentIndex].desc}</p>
+          </div>
 
           {/* Location (Right) */}
-          <div className="hidden md:block w-1/4 text-right">
+          <div className="text-center md:w-1/4 md:text-right">
             <p className="text-white">{slides[currentIndex].location}</p>
           </div>
 
@@ -192,7 +196,7 @@ const WorkSlider = () => {
       </div>
 
       {/* Navigation Bars */}
-      <div className="absolute bottom-16 md:bottom-18 right-8 md:right-18 z-20 flex items-end gap-2 pointer-events-auto">
+      <div className="absolute bottom-5 md:bottom-18 right-1/2 max-sm:translate-x-1/2 md:right-18 z-20 flex items-end gap-2 pointer-events-auto">
         {slides.map((_, index) => (
           <button
             key={index}

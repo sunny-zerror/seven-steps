@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const Footer = () => {
   useGSAP(()=>{
+            if(window.innerWidth < 1020) return
     gsap.from(".footer_bg", {
       y: -200,
       ease: "none",
@@ -19,7 +20,7 @@ const Footer = () => {
     })
   })
   return (
-    <footer className=" footer w-screen h-screen relative flex flex-col items-center justify-center space-y-16 overflow-hidden text-center">
+    <footer className=" footer w-screen h-screen relative z-[200] flex flex-col items-center justify-center space-y-16 overflow-hidden text-center">
       {/* Background Image */}
       <div className=" footer_bg absolute w-full h-full inset-0 -z-10">
         <Image 
@@ -43,7 +44,7 @@ const Footer = () => {
 
       {/* Middle section: Main quote */}
       <div className="z-10 flex flex-col items-center max-w-4xl px-4 gap-y-12 relative">
-        <p data-para-effect className="flex flex-col text-[6rem]! font-instrument text-center">
+        <p data-para-effect className="flex flex-col text-5xl! md:text-[6rem]! font-instrument text-center">
           <span className="text-light">Every Celebration Begins</span>
           <span className="text-light">With An Idea.</span>
         </p>

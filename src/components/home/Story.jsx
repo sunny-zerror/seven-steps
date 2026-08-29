@@ -16,18 +16,18 @@ const slides = [
 
 export default function Story() {
   return (
-    <section className="relative w-screen min-h-screen overflow-hidden flex flex-col items-center pt-24">
+    <section className="relative w-screen min-h-screen overflow-hidden flex flex-col items-center pt-12 md:pt-24">
 
       <div className="w-full container relative z-10">
-        <div className="w-full mb-10">
+        <div className="w-full mb-10 max-sm:text-center">
           <h6 className="">06 / The Story</h6>
         </div>
 
         {/* Title */}
-        <div className="flex flex-col items-center w-full max-w-md mx-auto">
+        <div className="flex flex-col items-center w-52 md:w-full md:max-w-md mx-auto">
           <h2 data-para-effect className="flex flex-col w-full">
             <span className="text-left">
-              <span className="text-[9rem] text-orange ">25 </span>
+              <span className=" text-7xl md:text-[9rem] text-orange ">25 </span>
               <span className="text-light">Years,</span>
             </span>
             <span className="text-orange text-center">Thoughtfully</span>
@@ -56,7 +56,7 @@ export default function Story() {
       {/* Slider Container */}
       <div
         data-blur-effect
-        className="relative w-full z-10   flex justify-center overflow-visible">
+        className="relative w-full z-10  flex justify-center overflow-visible">
         <StorySlider slides={slides} />
       </div>
     </section>

@@ -224,12 +224,12 @@ const PracticeSlider = () => {
 
     return (
         <>
-            <div ref={containerRef} className="story_paren my-24 w-screen h-[300vw] relative">
+            <div ref={containerRef} className="story_paren my-12 md:my-24 w-screen h-[500vh] md:h-[300vw] relative">
                 <div className="sticky top-0 h-screen overflow-hidden">
                     <div ref={trackRef} className="flex h-full w-max">
 
                         {/* slide1 */}
-                        <div className=" h-full padding shrink-0 w-[60vw] gap-y-10 flex flex-col justify-center ">
+                        <div className=" h-full padding shrink-0 w-screen md:w-[60vw] gap-y-10 flex flex-col justify-center ">
                             <div className="w-[80%] flex justify-start">
                                 <h6 className='text-orange'>03 / THE PRACTICE</h6>
                             </div>
