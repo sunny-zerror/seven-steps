@@ -21,7 +21,7 @@ const SoundButton = () => {
       <audio ref={audioRef} src="/music/web.mp3" loop />
       <button
         onClick={toggleSound}
-        className=" sound_btn opacity-0 fixed bottom-5 right-5 z-[100] flex items-center gap-1 text-white hover:opacity-50 transition"
+        className=" sound_btn opacity-0 fixed left-5 top-5 z-[100] flex items-center  text-white hover:opacity-50 transition"
         aria-label="Toggle Sound"
       >
         <div className="w-5 h-5  relative overflow-hidden flex items-center justify-center">
@@ -46,7 +46,7 @@ const SoundButton = () => {
             </g>
           </svg>
         </div>
-        <span className="text-sm uppercase">
+        <span className="text-sm px-1 uppercase">
           Sound
         </span>
       </button>

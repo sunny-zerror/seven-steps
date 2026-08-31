@@ -1,63 +1,112 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/dist/ScrollTrigger';
+import Flip from 'gsap/dist/Flip';
 import Image from 'next/image';
 import React from 'react';
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, Flip);
 
 const Footer = () => {
-  useGSAP(()=>{
-            if(window.innerWidth < 1020) return
+  useGSAP(() => {
+
+    ScrollTrigger.create({
+      trigger: ".footer_logo_sec",
+      start: "top center",
+      onEnter: () => {
+        const logo = document.querySelector(".logo-img");
+        const footerSec = document.querySelector(".footer_logo_sec");
+        const dummyLogo = document.querySelector(".footer-logo-img");
+
+        if (!logo || !footerSec || !dummyLogo) return;
+
+        const state = Flip.getState(logo);
+
+        dummyLogo.style.display = "none";
+
+        logo.classList.remove("w-24", "md:w-36", "scale-150");
+        logo.classList.add("w-60");
+
+        footerSec.appendChild(logo);
+
+        Flip.from(state, {
+          duration: 0.8,
+          ease: "power2.out",
+          absolute: true
+        });
+      },
+      onLeaveBack: () => {
+        const logo = document.querySelector(".logo-img");
+        const header = document.querySelector(".header");
+        const dummyLogo = document.querySelector(".footer-logo-img");
+
+        if (!logo || !header || !dummyLogo) return;
+
+        const state = Flip.getState(logo);
+
+        logo.classList.add("w-24", "md:w-36", "scale-150");
+        logo.classList.remove("w-60");
+
+        header.appendChild(logo);
+        dummyLogo.style.display = "block";
+
+        Flip.from(state, {
+          duration: 0.8,
+          ease: "power2.out",
+          absolute: true
+        });
+      }
+    });
+
+    if (window.innerWidth < 1020) return
     gsap.from(".footer_bg", {
       y: -200,
       ease: "none",
       scrollTrigger: {
         trigger: ".footer",
         start: "top bottom",
-        end: "top top",
+        end: "bottom bottom",
         scrub: true,
       }
-    })
+    });
+
   })
   return (
-    <footer className=" footer w-screen h-screen relative z-[200] flex flex-col items-center justify-center space-y-16 overflow-hidden text-center">
-      {/* Background Image */}
-      <div className=" footer_bg absolute w-full h-full inset-0 -z-10">
-        <Image 
-          src="/images/footer_bg.png" 
-          alt="Footer Background" 
-          fill 
-          className="object-cover object-bottom " 
-        />
+    <footer className=" footer w-screen h-[150vh] relative  flex flex-col items-center justify-center  text-center">
+
+
+
+      <div className="w-full h-full overflow-hidden absolute inset-0">
+        {/* Background Image */}
+        <div className=" footer_bg absolute w-full h-full inset-0 -z-10">
+          <Image
+            src="/images/footer_bg.png"
+            alt="Footer Background"
+            fill
+            className="object-cover  "
+          />
+        </div>
       </div>
 
       {/* Top section: Logo */}
-      <div className=" z-10 flex justify-center">
-        <Image 
-          src="/footer_logo.svg" 
-          alt="Seven Steps Logo" 
-          width={300} 
-          height={128} 
-          className="h-24 md:h-32 w-auto object-contain" 
+      <div className=" z-10 footer_logo_sec flex h-[50vh] pt-6 justify-center items-end">
+        <Image
+          src="/logo.svg"
+          alt="Seven Steps Logo"
+          width={300}
+          height={128}
+          className="w-60 footer-logo-img opacity-0 h-auto object-contain "
         />
       </div>
 
       {/* Middle section: Main quote */}
-      <div className="z-10 flex flex-col items-center max-w-4xl px-4 gap-y-12 relative">
-        <p data-para-effect className="flex flex-col text-5xl! md:text-[6rem]! font-instrument text-center">
-          <span className="text-light">Every Celebration Begins</span>
-          <span className="text-light">With An Idea.</span>
+      <div className="z-10 flex flex-col h-screen  justify-center items-center max-w-4xl px-4 relative">
+        <p className="absolute top-24 text-light ">
+          Every celebration <br /> begins with an idea.
         </p>
-        <div className="flex flex-col items-center gap-y-3 text-light">
-          <p className="">
-            Tell Us Yours, And Let's See Where It Takes Us.
-          </p>
-          <p>
-          <a href="mailto:hello@sevensteps.in" className="hover:underline">
-            hello@sevensteps.in
-          </a>
-          </p>
-        </div>
+        <p data-para-effect className="flex flex-col text-[3rem]! md:text-[6.25rem]! font-instrument text-center">
+          <span className="text-light capitalize">tell us your’s, and let’s </span>
+          <span className="text-light capitalize">see where it takes us</span>
+        </p>
       </div>
 
       {/* Bottom section: Footer links */}

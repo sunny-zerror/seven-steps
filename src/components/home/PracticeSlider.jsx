@@ -234,7 +234,7 @@ const PracticeSlider = () => {
                                 <h6 className='text-orange'>03 / THE PRACTICE</h6>
                             </div>
 
-                            <div className=" flex w-[80%] flex-col items-center justify-center">
+                            <div className=" flex md:w-[80%] flex-col items-center justify-center">
                                 <div className="flex flex-col gap-y-10 w-full">
                                     <h2 data-para-effect className='flex flex-col w-full'>
                                         <span className='text-light'>Considered <span className='text-orange'>Deeply</span></span>
@@ -255,10 +255,10 @@ const PracticeSlider = () => {
                                 <Image fill className='cover cv_img_1 scale-150' src="/images/home/slider/img1.png" alt="" />
                             </div>
 
-                            <div className="p-5 flex  absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 h-[80vh] aspect-4/5 bg-[#FFFAF1] z-10 space-y-10 items-center flex-col text-center justify-between">
+                            <div className="p-5 flex  absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 w-[80vw] md:w-fit md:h-[80vh] aspect-4/5 bg-[#FFFAF1] z-10 space-y-10 items-center flex-col text-center justify-between">
                                 <div className="flex flex-col gap-y-5">
                                     <span className='font-instrument text-3xl text-black'>01</span>
-                                    <span className='font-instrument blur_txt_1 opacity-0 scale-95 blur-[1vw] uppercase text-[22vh] text-black'>VISION</span>
+                                    <span className='font-instrument blur_txt_1 opacity-0 scale-95 blur-[1vw] uppercase text-[30vw] md:text-[22vh] text-black'>VISION</span>
                                 </div>
                                 <p className='text-[#2D2D2D]'>Design & Décor <br />Bespoke Invitations & Stationery</p>
                             </div>
@@ -302,12 +302,12 @@ const PracticeSlider = () => {
                                 <Image fill className='cover blur_img_2 opacity-0 blur-[1vw]' src="/images/home/slider/card_img_4.jpg" alt="" />
                             </div>
 
-                            <div className="p-5 flex  absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 h-[70vh] aspect-4/5 bg-[#05224D] z-10 space-y-10 items-center flex-col text-center justify-between">
+                            <div className="p-5 flex  absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 w-[80vw] md:w-fit md:h-[70vh] aspect-4/5 bg-[#05224D] z-10 space-y-10 items-center flex-col text-center justify-between">
                                 <div className="flex flex-col gap-y-5 w-full">
                                     <div className="w-full  text-end">
                                         <span className='font-instrument text-3xl text-white'>03</span>
                                     </div>
-                                    <span className=' prlx_txt_1 font-instrument absolute uppercase right-5 pt-10 text-[20vh] text-white'>EXPERIENCE</span>
+                                    <span className=' prlx_txt_1 font-instrument absolute uppercase right-5 pt-10 text-[25vw] md:text-[20vh] text-white'>EXPERIENCE</span>
                                 </div>
                                 <p className='text-[#ffffff]'>Showflow & Technical Production <br /> Entertainment & Talent <br /> Food & Beverage Liaison</p>
                             </div>
@@ -325,7 +325,7 @@ const PracticeSlider = () => {
                                 <Image fill className='cover   cv_img_4 scale-150 cover' src="/images/home/slider/img5.jpg" alt="" />
                             </div>
 
-                            <div className="p-5 flex  absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 h-[60vh] aspect-4/5 bg-[#F57F31] z-10 space-y-10 items-center flex-col text-center justify-between">
+                            <div className="p-5 flex  absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2 w-[80vw] md:w-fit md:h-[60vh] aspect-4/5 bg-[#F57F31] z-10 space-y-10 items-center flex-col text-center justify-between">
                                 <div className="flex flex-col gap-y-5">
                                     <span className=' font-instrument uppercase text-6xl text-black'>CAPTURE</span>
                                 </div>

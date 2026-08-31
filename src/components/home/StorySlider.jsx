@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
-function createSlideLabelTexture(name, year, texWidth = 1440, texHeight = 200) {
+function createSlideLabelTexture(name, year, texWidth = 1440, texHeight = 250, isMobile = false) {
   const canvas = document.createElement("canvas");
   canvas.width = texWidth;
   canvas.height = texHeight;
@@ -12,7 +12,8 @@ function createSlideLabelTexture(name, year, texWidth = 1440, texHeight = 200) {
   ctx.fillStyle = "rgba(0,0,0,0.0)";
   ctx.fillRect(0, 0, texWidth, texHeight);
 
-  ctx.font = "normal 2.75rem 'Khula', sans-serif";
+  const fontSize = isMobile ? "5.5rem" : "2.75rem";
+  ctx.font = `normal ${fontSize} 'Khula', sans-serif`;
   ctx.fillStyle = "white";
   ctx.textBaseline = "middle";
 
@@ -73,6 +74,7 @@ export default function StorySlider({ slides = [] }) {
     });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerWidth / fixedAspect);
     mountRef.current.appendChild(renderer.domElement);
 
@@ -80,6 +82,8 @@ export default function StorySlider({ slides = [] }) {
     controls.enableDamping = true;
     controls.enableZoom = false;
     controls.enablePan = false;
+    controls.enableRotate = false;
+    renderer.domElement.style.touchAction = 'pan-y';
 
     const sliderGroup = new THREE.Group();
     sliderGroup.position.set(0, 0, -3);
@@ -108,8 +112,8 @@ export default function StorySlider({ slides = [] }) {
     };
     const loader = new THREE.TextureLoader(manager);
 
-    const slideWidth = 2.31;
-    const slideHeight = slideWidth * 1.22;
+    const slideWidth = 2;
+    const slideHeight = slideWidth * (4 / 3);
 
     const totalSlides = images.length;
     const desiredGapFactor = 1;
@@ -151,7 +155,8 @@ export default function StorySlider({ slides = [] }) {
           slideTexts[index % slideTexts.length] || `Slide ${index + 1}`,
           slideYears[index % slideYears.length] || "",
           1440,
-          200
+          200,
+          window.innerWidth < 768
         );
         const labelMaterial = new THREE.MeshBasicMaterial({
           map: labelTexture,
@@ -342,5 +347,6 @@ export default function StorySlider({ slides = [] }) {
       renderer.dispose();
     };
   }, [slides]);
+
   return <div ref={mountRef} className="slider-3d-o w-full h-full cursor-grab active:cursor-grabbing" />;
 }

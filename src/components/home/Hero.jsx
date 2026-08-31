@@ -39,6 +39,8 @@ const Hero = () => {
     })
 
 
+    if (window.innerWidth < 1020) return
+
     gsap.to(".hero_bg_img", {
       y: 200,
       filter: "brightness(0)",

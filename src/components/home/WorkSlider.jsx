@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -70,6 +71,15 @@ const WorkSlider = () => {
   const pointerStartX = useRef(0);
   const isDragging = useRef(false);
 
+  const containerRef = useRef(null);
+  const imageSliderRef = useRef(null);
+  const navBarRef = useRef(null);
+  const cursorRef = useRef(null);
+  const cursorTextRef = useRef(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => setIsMounted(true), []);
+
   const goToSlide = (index) => {
     if (index === currentIndex) return;
     setCurrentIndex(index);
@@ -86,14 +96,110 @@ const WorkSlider = () => {
 
     const deltaX = e.clientX - pointerStartX.current;
     if (deltaX > 50) {
-      if (currentIndex > 0) goToSlide(currentIndex - 1);
+      goToSlide((currentIndex - 1 + slides.length) % slides.length);
     } else if (deltaX < -50) {
-      if (currentIndex < slides.length - 1) goToSlide(currentIndex + 1);
+      goToSlide((currentIndex + 1) % slides.length);
     }
   };
 
+  const handleContainerClick = (e) => {
+    const sliderRect = imageSliderRef.current?.getBoundingClientRect();
+    if (!sliderRect) return;
+
+    const x = e.clientX;
+    const y = e.clientY;
+
+    if (x >= sliderRect.left && x <= sliderRect.right && y >= sliderRect.top && y <= sliderRect.bottom) {
+      return;
+    }
+
+    if (cursorRef.current) {
+      gsap.fromTo(cursorRef.current, { scale: 0.8 }, { scale: 1, duration: 0.4, ease: "back.out(1.7)" });
+    }
+
+    if (x < sliderRect.left) {
+      goToSlide((currentIndex - 1 + slides.length) % slides.length);
+    } else if (x > sliderRect.right) {
+      goToSlide((currentIndex + 1) % slides.length);
+    }
+  };
+
+  useEffect(() => {
+    const cursor = cursorRef.current;
+    const container = containerRef.current;
+    const imageSlider = imageSliderRef.current;
+    const textSpan = cursorTextRef.current;
+
+    if (!cursor || !container || !imageSlider || !textSpan) return;
+
+    gsap.set(cursor, { scale: 0, opacity: 0, xPercent: -50, yPercent: -50 });
+
+    let currentMode = null;
+
+    const onMouseMove = (e) => {
+      gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 1, ease: "power3" });
+
+      const sliderRect = imageSlider.getBoundingClientRect();
+      const navRect = navBarRef.current?.getBoundingClientRect();
+      const x = e.clientX;
+      const y = e.clientY;
+
+      let newMode = null;
+      if (navRect && x >= navRect.left && x <= navRect.right && y >= navRect.top && y <= navRect.bottom) {
+        newMode = null;
+      } else if (x >= sliderRect.left && x <= sliderRect.right && y >= sliderRect.top && y <= sliderRect.bottom) {
+        newMode = "DRAG";
+      } else if (x < sliderRect.left) {
+        newMode = "PREV";
+      } else if (x > sliderRect.right) {
+        newMode = "NEXT";
+      }
+
+      if (newMode !== currentMode) {
+        const prevMode = currentMode;
+        currentMode = newMode;
+
+        if (newMode && !prevMode) {
+          gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" });
+        } else if (!newMode && prevMode) {
+          gsap.to(cursor, { scale: 0, opacity: 0, duration: 0.3, ease: "power2.in" });
+        }
+
+        if (newMode) {
+          gsap.to(textSpan, {
+            opacity: 0, duration: 0.15, onComplete: () => {
+              textSpan.innerHTML = newMode === "DRAG" ? "&lt; DRAG &gt;" : newMode;
+              gsap.to(textSpan, { opacity: 1, duration: 0.15 });
+            }
+          });
+        }
+      }
+    };
+
+    const onMouseEnter = () => {
+      if (currentMode) {
+        gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" });
+      }
+    };
+
+    const onMouseLeave = () => {
+      currentMode = null;
+      gsap.to(cursor, { scale: 0, opacity: 0, duration: 0.3, ease: "power2.in" });
+    };
+
+    container.addEventListener("mousemove", onMouseMove);
+    container.addEventListener("mouseenter", onMouseEnter);
+    container.addEventListener("mouseleave", onMouseLeave);
+
+    return () => {
+      container.removeEventListener("mousemove", onMouseMove);
+      container.removeEventListener("mouseenter", onMouseEnter);
+      container.removeEventListener("mouseleave", onMouseLeave);
+    };
+  }, [isMounted]);
+
   useGSAP(() => {
-        if(window.innerWidth < 1020) return
+    if (window.innerWidth < 1020) return
     gsap.fromTo(".work-slider-bg", {
       y: -100
     }, {
@@ -110,7 +216,9 @@ const WorkSlider = () => {
 
   return (
     <div
-      className=" work-slider-paren w-screen h-screen relative overflow-hidden"
+      ref={containerRef}
+      onClick={handleContainerClick}
+      className=" work-slider-paren w-screen h-screen relative overflow-hidden cursor-none"
       style={{ touchAction: 'pan-y' }}
     >
       {/* Background Images Slider */}
@@ -154,11 +262,12 @@ const WorkSlider = () => {
 
           {/* Foreground Images Slider */}
           <div
+            ref={imageSliderRef}
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
             style={{ touchAction: 'pan-y' }}
-            className="h-[40vh] md:h-[65vh] shrink-0 aspect-4/3 md:aspect-[4/3] relative overflow-hidden cursor-grab active:cursor-grabbing pointer-events-auto"
+            className="h-[40vh] md:h-[65vh] shrink-0 aspect-4/3 md:aspect-[4/3] relative overflow-hidden cursor-none pointer-events-auto"
           >
             <div
               className="absolute top-0 left-0 h-full w-full flex transition-transform duration-1000 ease-in-out"
@@ -181,8 +290,9 @@ const WorkSlider = () => {
                 </div>
               ))}
             </div>
+
           </div>
-           <div className="md:hidden my-5 w-full text-center">
+          <div className="md:hidden my-5 w-full text-center">
             <p className="text-white">{slides[currentIndex].desc}</p>
           </div>
 
@@ -196,22 +306,69 @@ const WorkSlider = () => {
       </div>
 
       {/* Navigation Bars */}
-      <div className="absolute bottom-5 md:bottom-18 right-1/2 max-sm:translate-x-1/2 md:right-18 z-20 flex items-end gap-2 pointer-events-auto">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={(e) => {
-              e.stopPropagation();
-              goToSlide(index);
-            }}
-            className={`transition-all duration-500 rounded-full w-1.5 ${currentIndex === index
-              ? 'h-14 bg-white'
-              : 'h-8 bg-white/30 hover:h-10 hover:bg-white/60'
-              }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
+      <div  className="absolute px-4 md:px-8 lg:px-16 cursor-pointer bottom-5 md:bottom-20  w-full justify-between z-20 flex items-end gap-2 pointer-events-auto">
+        <div className="flex gap-x-5">
+
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            goToSlide((currentIndex - 1 + slides.length) % slides.length);
+          }}
+          className="pointer-events-auto lg:hidden border border-white shrink-0  text-[#000000] pb-1.5 rounded-full p-2 bg-[#ffffff] transition-all"
+          aria-label="Previous Slide"
+        >
+          <p>←</p>
+        </button>
+         <button
+          onClick={(e) => {
+            e.stopPropagation();
+            goToSlide((currentIndex + 1) % slides.length);
+          }}
+          className="pointer-events-auto hidden md:block lg:hidden border border-white shrink-0  text-[#000000] pb-1.5 rounded-full p-2 bg-[#ffffff] transition-all"
+          aria-label="Next Slide"
+        >
+          <p>→</p>
+        </button>
+            </div>
+        <div ref={navBarRef} className="flex gap-2 items-end ">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={(e) => {
+                e.stopPropagation();
+                goToSlide(index);
+              }}
+              className={`transition-all duration-500 rounded-full w-1.5 ${currentIndex === index
+                ? 'h-14 bg-white'
+                : 'h-8 bg-white/30 hover:h-10 hover:bg-white/60'
+                }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            goToSlide((currentIndex + 1) % slides.length);
+          }}
+          className="pointer-events-auto md:hidden border border-white shrink-0  text-[#000000] pb-1.5 rounded-full p-2 bg-[#ffffff] transition-all"
+          aria-label="Next Slide"
+        >
+          <p>→</p>
+        </button>
       </div>
+
+      {isMounted && createPortal(
+        <div
+          ref={cursorRef}
+          className="pointer-events-none opacity-0 fixed! left-0 top-0 z-[100] hidden md:flex h-24 w-24 items-center justify-center rounded-full border border-white text-xs  text-[#ffffff] "
+        >
+          <span ref={cursorTextRef}>
+            &lt; DRAG &gt;
+          </span>
+        </div>,
+        document.body
+      )}
     </div>
   );
 };

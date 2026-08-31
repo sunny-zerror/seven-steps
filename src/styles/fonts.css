@@ -8,9 +8,6 @@ body {
   letter-spacing: -1;
   line-height:1.1;
 }
-p{
-  font-size: 1.25rem;
-}
 h1,
 h2,
 h3,
@@ -25,13 +22,13 @@ h5 {
   font-family: "Khula", serif;
 }
 h1 {
-  font-size: 2.75rem;
+  font-size: 3.25rem;
 }
 h2 {
-  font-size: 2rem;
+  font-size: 3rem;
 }
 h3 {
-  font-size: 2.25rem;
+  font-size: 3rem;
 }
 h4 {
   font-size: 1.5rem;
@@ -40,10 +37,13 @@ h5 {
   font-size: 1.25rem;
 }
 h6{
-  font-size: 1.125rem;
+  font-size: 1rem;
   text-transform: uppercase;
 }
 @media (min-width: 750px) {
+  p{
+  font-size: 1.25rem;
+}
   html,
   body {
     font-size: 0.94vw;
@@ -63,6 +63,10 @@ h6{
   h5 {
     font-size: 1.5rem;
   }
+  h6{
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
 }
 @media (min-width: 1440px) {
   html,
