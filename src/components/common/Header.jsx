@@ -1,10 +1,12 @@
 "use client";
 import { useGSAP } from '@gsap/react';
+import { RiArrowRightUpLine, RiCloseLine } from '@remixicon/react';
 import gsap from 'gsap';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import SoundButton from './SoundButton';
 
 const Header = () => {
 
@@ -73,20 +75,30 @@ const Header = () => {
 
   return (
     <>
+    <SoundButton />
       <div className=" header opacity-0 fixed py-5 w-full center top-0 left-0 z-[100]">
         <Image
           src="/logo.svg"
           alt="Seven Steps Logo"
           width={300}
           height={128}
-          className=" w-24 md:w-36 scale-150 logo-img h-auto object-contain cursor-pointer"
+          className=" w-20 md:w-36 scale-150 logo-img h-auto object-contain cursor-pointer"
           onClick={handleLogoClick}
         />
       </div>
 
-      <button onClick={() => setOpenForm(!openForm)} className={` anim_div opacity-0 text-[#ffffff]  center px-3 md:px-4 py-1 pb-0 md:py-3  md:pb-2 transition-colors duration-300 uppercase hover:bg-transparent  border border-white fixed top-5 right-5 z-[9999] hover:border-transparent hover:bg-[#D26D25]!  `}>
-        <span className="hidden md:block">{openForm ? "close" : "Get in touch"}</span>
-        <span className="md:hidden text-2xl">{openForm ? "—" : "+"}</span>
+      <button onClick={() => setOpenForm(!openForm)} className={` anim_div opacity-0 group w-fit text-[#ffffff] uppercase top-5 right-4 md:right-8 lg:right-16 z-[9999] flex items-center fixed `}>
+        <div className="absolute h-px bg-white bottom-0 w-full origin-right scale-x-0 group-hover:scale-x-100 group-hover:origin-left transition-transform duration-300 ease-out"></div>
+        <div className="relative flex items-center justify-end">
+          <div className={`flex items-center gap-1 transition-opacity duration-300 ${openForm ? 'opacity-100 delay-100' : 'opacity-0 absolute right-0 pointer-events-none'}`}>
+            <span className="whitespace-nowrap">close</span>
+            <RiCloseLine className='size-5 -translate-y-0.5'/>
+          </div>
+          <div className={`flex items-center gap-1 transition-opacity duration-300 ${!openForm ? 'opacity-100 delay-100' : 'opacity-0 absolute right-0 pointer-events-none'}`}>
+            <span className="whitespace-nowrap">Get in touch</span>
+            <RiArrowRightUpLine className='size-5 -translate-y-0.5'/>
+          </div>
+        </div>
       </button>
 
       <div className=" form_open_paren opacity-0 backdrop-blur-sm pointer-events-none fixed inset-0 z-[500] w-screen h-screen center p-5 perspective-[3000px] bg-black/50 ">
