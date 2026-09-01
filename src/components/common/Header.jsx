@@ -76,13 +76,13 @@ const Header = () => {
   return (
     <>
     <SoundButton />
-      <div className=" header opacity-0 fixed py-5 w-full center top-0 left-0 z-[100]">
+      <div className=" header opacity-0 pointer-events-none fixed py-5 w-full center top-0 left-0 z-[100]">
         <Image
           src="/logo.svg"
           alt="Seven Steps Logo"
           width={300}
           height={128}
-          className=" w-20 md:w-36 scale-150 logo-img h-auto object-contain cursor-pointer"
+          className=" w-20 md:w-36 scale-150 logo-img pointer-events-auto h-auto object-contain cursor-pointer"
           onClick={handleLogoClick}
         />
       </div>
