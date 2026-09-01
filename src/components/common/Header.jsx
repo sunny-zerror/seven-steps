@@ -82,7 +82,7 @@ const Header = () => {
           alt="Seven Steps Logo"
           width={300}
           height={128}
-          className=" w-20 md:w-36 scale-150 logo-img pointer-events-auto h-auto object-contain cursor-pointer"
+          className=" w-20 md:w-28 scale-150 logo-img pointer-events-auto h-auto object-contain cursor-pointer"
           onClick={handleLogoClick}
         />
       </div>

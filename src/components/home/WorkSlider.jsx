@@ -10,55 +10,55 @@ gsap.registerPlugin(ScrollTrigger)
 
 const slides = [
   {
-    title: "VILLA DEL BALBIANELLO",
+    title: "Villa del Balbianello",
     desc: "A Majestic Wedding Overlooking Lake Como with Breathtaking Gardens.",
     location: "Lake Como, Italy",
     img: "/images/home/work/img1.png"
   },
   {
-    title: "FRENCH CHÂTEAU",
+    title: "French Château",
     desc: "A Timeless Romance in the Heart of the French Countryside.",
     location: "Château de Vaux-le-Vicomte, France",
     img: "/images/home/work/img2.png"
   },
   {
-    title: "RAJASTHANI ROYALTY",
+    title: "Rajasthani Royalty",
     desc: "An Opulent Affair Amidst the Grandeur of Ancient Palaces.",
     location: "Umaid Bhawan Palace, Jodhpur",
     img: "/images/home/work/img4.jpg"
   },
   {
-    title: "FRESCOES & LANDSCAPES",
+    title: "Frescoes & Landscapes",
     desc: "An Elegant Celebration Framed By Historic Architecture, Frescoed Walls And The Venetian Landscape.",
     location: "San Clemente Palace, Venice",
     img: "/images/home/work/img5.jpg"
   },
   {
-    title: "MUGHAL GRANDEUR",
+    title: "Mughal Grandeur",
     desc: "A Regal Extravaganza Evoking The Golden Age Of Emperors.",
     location: "Taj Falaknuma, Hyderabad",
     img: "/images/home/work/img6.jpg"
   },
   {
-    title: "TROPICAL PARADISE",
+    title: "Tropical Paradise",
     desc: "An Intimate Celebration Set Against The Backdrop Of Sun-Kissed Beaches.",
     location: "Maldives",
     img: "/images/home/work/img7.jpg"
   },
   {
-    title: "DESERT OASIS",
+    title: "Desert Oasis",
     desc: "A Magical Night Under The Stars Amidst Endless Dunes.",
     location: "Al Maha, Dubai",
     img: "/images/home/work/img8.jpg"
   },
   {
-    title: "RUSTIC VINEYARD",
+    title: "Rustic Vineyard",
     desc: "A Charming Outdoor Affair Surrounded By Lush Rolling Hills.",
     location: "Tuscany, Italy",
     img: "/images/home/work/img9.png"
   },
   {
-    title: "MODERN MINIMALISM",
+    title: "Modern Minimalism",
     desc: "A Sleek And Sophisticated Gathering In The Heart Of The City.",
     location: "The Shard, London",
     img: "/images/home/work/img10.jpg"
@@ -245,19 +245,14 @@ const WorkSlider = () => {
       {/* Main Content Area */}
       <div className="relative z-10 w-full h-full container flex flex-col justify-center space-y-10 items-center text-white pointer-events-none">
 
-        {/* Title */}
-        <div className="w-full text-center">
-          <h3 data-para-effect className="uppercase leading-none text-light">
-            {slides[currentIndex].title}
-          </h3>
-        </div>
-
         {/* Center Content: Desc, Image, Location */}
         <div className="w-full flex flex-col md:flex-row items-center justify-between gap-x-10 relative">
 
           {/* Description (Left) */}
-          <div className="hidden md:block w-1/4">
-            <p className="text-white">{slides[currentIndex].desc}</p>
+          <div className=" max-sm:mb-5 max-sm:text-center  md:w-1/4">
+            <h3 data-para-effect className="capitalize leading-none text-light">
+              {slides[currentIndex].title}
+            </h3>
           </div>
 
           {/* Foreground Images Slider */}
@@ -267,7 +262,7 @@ const WorkSlider = () => {
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
             style={{ touchAction: 'pan-y' }}
-            className="h-[40vh] md:h-[65vh] shrink-0 aspect-4/3 md:aspect-[4/3] relative overflow-hidden cursor-none pointer-events-auto"
+            className="w-[85vw] md:w-fit md:h-[65vh] shrink-0 aspect-4/3 md:aspect-[4/3] relative overflow-hidden cursor-none pointer-events-auto"
           >
             <div
               className="absolute top-0 left-0 h-full w-full flex transition-transform duration-1000 ease-in-out"
@@ -292,12 +287,11 @@ const WorkSlider = () => {
             </div>
 
           </div>
-          <div className="md:hidden my-5 w-full text-center">
-            <p className="text-white">{slides[currentIndex].desc}</p>
-          </div>
 
           {/* Location (Right) */}
-          <div className="text-center md:w-1/4 md:text-right">
+          <div className=" max-sm:mt-5 text-center  w-[85vw] md:w-1/4 md:text-left space-y-2">
+            <p className="text-white">{slides[currentIndex].desc}</p>
+
             <p className="text-white">{slides[currentIndex].location}</p>
           </div>
 
@@ -306,30 +300,30 @@ const WorkSlider = () => {
       </div>
 
       {/* Navigation Bars */}
-      <div  className="absolute px-4 md:px-8 lg:px-16 cursor-pointer bottom-5 md:bottom-20  w-full justify-between z-20 flex items-end gap-2 pointer-events-auto">
+      <div className="absolute px-4 md:px-8 lg:px-16 cursor-pointer bottom-5 md:bottom-20  w-full justify-between z-20 flex items-end gap-2 pointer-events-auto">
         <div className="flex gap-x-5">
 
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            goToSlide((currentIndex - 1 + slides.length) % slides.length);
-          }}
-          className="pointer-events-auto lg:hidden border border-white shrink-0  text-[#000000] pb-1.5 rounded-full p-2 bg-[#ffffff] transition-all"
-          aria-label="Previous Slide"
-        >
-          <p>←</p>
-        </button>
-         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            goToSlide((currentIndex + 1) % slides.length);
-          }}
-          className="pointer-events-auto hidden md:block lg:hidden border border-white shrink-0  text-[#000000] pb-1.5 rounded-full p-2 bg-[#ffffff] transition-all"
-          aria-label="Next Slide"
-        >
-          <p>→</p>
-        </button>
-            </div>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              goToSlide((currentIndex - 1 + slides.length) % slides.length);
+            }}
+            className="pointer-events-auto lg:hidden border border-white shrink-0  text-[#000000] pb-1.5 rounded-full p-2 bg-[#ffffff] transition-all"
+            aria-label="Previous Slide"
+          >
+            <p>←</p>
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              goToSlide((currentIndex + 1) % slides.length);
+            }}
+            className="pointer-events-auto hidden md:block lg:hidden border border-white shrink-0  text-[#000000] pb-1.5 rounded-full p-2 bg-[#ffffff] transition-all"
+            aria-label="Next Slide"
+          >
+            <p>→</p>
+          </button>
+        </div>
         <div ref={navBarRef} className="flex gap-2 items-end ">
           {slides.map((_, index) => (
             <button
